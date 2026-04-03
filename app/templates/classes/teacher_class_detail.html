@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}{{ class_obj.name }} - Manage - LearnHub{% endblock %}
+
+{% block content %}
+<div class="class-header">
+    <h1>{{ class_obj.name }}</h1>
+    <p>{{ class_obj.code }} - {{ class_obj.section }}</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Students</div>
+        <div class="stat-value">{{ student_count }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Subject</div>
+        <div class="stat-value">{{ class_obj.subject.name }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Assignments</div>
+        <div class="stat-value">{{ assignments|length }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Assignments</h2>
+        <a href="{{ url_for('assignments.create', class_id=class_obj.id) }}" class="btn btn-primary">Create Assignment</a>
+    </div>
+    {% if assignments %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Due Date</th>
+                <th>Points</th>
+                <th>Status</th>
+                <th>Submissions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for assignment in assignments %}
+            <tr>
+                <td>
+                    <a href="{{ url_for('assignments.detail', assignment_id=assignment.id) }}">{{ assignment.title }}</a>
+                </td>
+                <td>{{ assignment.due_date.strftime('%b %d, %Y') if assignment.due_date else 'No due date' }}</td>
+                <td>{{ assignment.points_possible }}</td>
+                <td>
+                    <span class="badge badge-{% if assignment.status == 'published' %}success{% else %}warning{% endif %}">
+                        {{ assignment.status }}
+                    </span>
+                </td>
+                <td>{{ assignment.submissions|length }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No assignments yet. Create your first one!</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Students</h2>
+        <a href="{{ url_for('classes.roster', class_id=class_obj.id) }}" class="btn btn-secondary">View Roster</a>
+    </div>
+    {% if students %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Grade Level</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.user.full_name }}</td>
+                <td>{{ student.user.email }}</td>
+                <td>{{ student.grade_level }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No students enrolled.</p>
+    {% endif %}
+</div>
+
+<style>
+.class-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-radius: var(--radius-lg);
+    margin-bottom: 30px;
+}
+</style>
+{% endblock %}

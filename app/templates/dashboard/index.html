@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - LearnHub{% endblock %}
+
+{% block content %}
+<div class="welcome-banner">
+    <h1>Welcome, {{ current_user.first_name }}!</h1>
+    <p>Welcome to your LearnHub dashboard</p>
+</div>
+
+<div class="card">
+    <p>Your role ({{ current_user.role }}) doesn't have a custom dashboard yet.</p>
+    <a href="{{ url_for('auth.logout') }}" class="btn btn-primary">Logout</a>
+</div>
+{% endblock %}

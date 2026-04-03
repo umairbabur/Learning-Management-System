@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}LearnHub - Home{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to LearnHub</h1>
+    <p>The modern Learning Management System for schools</p>
+    
+    {% if not current_user.is_authenticated %}
+    <div class="hero-actions">
+        <a href="{{ url_for('auth.login') }}" class="btn btn-primary">Sign In</a>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-secondary">Create Account</a>
+    </div>
+    {% else %}
+    <div class="hero-actions">
+        <a href="{{ url_for('dashboard.index') }}" class="btn btn-primary">Go to Dashboard</a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-radius: var(--radius-lg);
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.hero p {
+    font-size: 20px;
+    opacity: 0.9;
+    margin-bottom: 32px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.feature-card {
+    background: var(--white);
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.feature-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: var(--primary);
+}
+
+.feature-card p {
+    color: var(--gray-600);
+}
+</style>
+
+<div class="features">
+    <div class="feature-card">
+        <h3>📚 For Students</h3>
+        <p>Track assignments, view grades, and see your progress in real-time.</p>
+    </div>
+    <div class="feature-card">
+        <h3>👩‍🏫 For Teachers</h3>
+        <p>Create assignments, grade submissions, and manage your classes easily.</p>
+    </div>
+    <div class="feature-card">
+        <h3>👨‍👩‍👧 For Parents</h3>
+        <p>Monitor your children's progress and stay connected with teachers.</p>
+    </div>
+    <div class="feature-card">
+        <h3>⚡ Gamification</h3>
+        <p>Earn XP, unlock badges, and maintain streaks while learning.</p>
+    </div>
+</div>
+{% endblock %}

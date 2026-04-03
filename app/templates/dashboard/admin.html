@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - LearnHub{% endblock %}
+
+{% block content %}
+<div class="welcome-banner">
+    <h1>Admin Dashboard 🛠️</h1>
+    <p>{% if school %}{{ school.name }}{% else %}School Management{% endif %}</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Students</div>
+        <div class="stat-value">{{ stats.students }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Teachers</div>
+        <div class="stat-value">{{ stats.teachers }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Parents</div>
+        <div class="stat-value">{{ stats.parents }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Classes</div>
+        <div class="stat-value">{{ stats.classes }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Quick Actions</h2>
+    </div>
+    <div class="action-grid">
+        <a href="{{ url_for('admin.users') }}" class="action-btn">
+            <span class="action-icon">👥</span>
+            <span class="action-text">Manage Users</span>
+        </a>
+        <a href="{{ url_for('admin.classes') }}" class="action-btn">
+            <span class="action-icon">📚</span>
+            <span class="action-text">Manage Classes</span>
+        </a>
+        <a href="{{ url_for('admin.reports') }}" class="action-btn">
+            <span class="action-icon">📊</span>
+            <span class="action-text">View Reports</span>
+        </a>
+        <a href="{{ url_for('main.index') }}" class="action-btn">
+            <span class="action-icon">🏠</span>
+            <span class="action-text">View Site</span>
+        </a>
+    </div>
+</div>
+
+<style>
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+}
+
+.action-btn:hover {
+    background: var(--white);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.action-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.action-text {
+    color: var(--gray-700);
+    font-weight: 500;
+}
+</style>
+{% endblock %}

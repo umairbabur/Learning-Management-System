@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LearnHub{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% if current_user.is_authenticated %}
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="{{ url_for('dashboard.index') }}">LearnHub</a>
+        </div>
+        <div class="nav-menu">
+            {% if current_user.role == 'student' %}
+            <a href="{{ url_for('dashboard.index') }}" class="nav-item">Dashboard</a>
+            <a href="{{ url_for('assignments.student_index') }}" class="nav-item">Assignments</a>
+            <a href="{{ url_for('grades.student_grades') }}" class="nav-item">Grades</a>
+            <a href="{{ url_for('classes.index') }}" class="nav-item">Classes</a>
+            {% elif current_user.role == 'teacher' %}
+            <a href="{{ url_for('dashboard.index') }}" class="nav-item">Dashboard</a>
+            <a href="{{ url_for('assignments.teacher_index') }}" class="nav-item">Assignments</a>
+            <a href="{{ url_for('grades.teacher_grades') }}" class="nav-item">Gradebook</a>
+            <a href="{{ url_for('classes.index') }}" class="nav-item">Classes</a>
+            {% elif current_user.role == 'parent' %}
+            <a href="{{ url_for('dashboard.index') }}" class="nav-item">Dashboard</a>
+            <a href="{{ url_for('grades.parent_grades') }}" class="nav-item">Grades</a>
+            <a href="{{ url_for('classes.index') }}" class="nav-item">Children</a>
+            {% elif current_user.role == 'admin' %}
+            <a href="{{ url_for('admin.index') }}" class="nav-item">Dashboard</a>
+            <a href="{{ url_for('admin.users') }}" class="nav-item">Users</a>
+            <a href="{{ url_for('admin.classes') }}" class="nav-item">Classes</a>
+            <a href="{{ url_for('admin.reports') }}" class="nav-item">Reports</a>
+            {% endif %}
+        </div>
+        <div class="nav-user">
+            <a href="{{ url_for('messages.index') }}" class="nav-icon" title="Messages">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+            </a>
+            <div class="user-menu">
+                <button class="user-btn">
+                    <div class="avatar">{{ current_user.initials }}</div>
+                    <span>{{ current_user.first_name }}</span>
+                </button>
+                <div class="dropdown">
+                    <a href="{{ url_for('auth.logout') }}">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    {% else %}
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="{{ url_for('main.index') }}">LearnHub</a>
+        </div>
+        <div class="nav-menu" style="justify-content: flex-end;">
+            <a href="{{ url_for('main.about') }}" class="nav-item">About</a>
+            <a href="{{ url_for('main.features') }}" class="nav-item">Features</a>
+            <a href="{{ url_for('main.pricing') }}" class="nav-item">Pricing</a>
+            <a href="{{ url_for('main.contact') }}" class="nav-item">Contact</a>
+            <a href="{{ url_for('auth.login') }}" class="nav-item">Sign In</a>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary" style="padding: 8px 16px; margin-left: 8px;">Get Started</a>
+        </div>
+    </nav>
+    {% endif %}
+
+    <main class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-messages">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    {% if current_user.is_authenticated %}
+    <footer class="footer">
+        <p>&copy; 2026 LearnHub LMS. All rights reserved.</p>
+    </footer>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='js/base.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

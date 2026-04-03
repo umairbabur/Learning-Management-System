@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}{{ class_obj.name }} - LearnHub{% endblock %}
+
+{% block content %}
+<div class="class-header">
+    <h1>{{ class_obj.name }}</h1>
+    <p>{{ class_obj.code }} - {{ class_obj.section }}</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Teacher</div>
+        <div class="stat-value">{{ teacher.full_name if teacher else 'N/A' }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Subject</div>
+        <div class="stat-value">{{ class_obj.subject.name }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Upcoming Assignments</h2>
+    </div>
+    {% if assignments %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Assignment</th>
+                <th>Due Date</th>
+                <th>Points</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for assignment in assignments[:5] %}
+            <tr>
+                <td>
+                    <a href="{{ url_for('assignments.detail', assignment_id=assignment.id) }}">{{ assignment.title }}</a>
+                </td>
+                <td>{{ assignment.due_date.strftime('%b %d, %Y') if assignment.due_date else 'No due date' }}</td>
+                <td>{{ assignment.points_possible }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No assignments yet.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Recent Announcements</h2>
+    </div>
+    {% if announcements %}
+    {% for announcement in announcements %}
+    <div class="announcement">
+        <h4>{{ announcement.title }}</h4>
+        <p>{{ announcement.content }}</p>
+        <small>{{ announcement.published_at.strftime('%b %d, %Y') }}</small>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p>No announcements.</p>
+    {% endif %}
+</div>
+
+<style>
+.class-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-radius: var(--radius-lg);
+    margin-bottom: 30px;
+}
+
+.announcement {
+    padding: 16px;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.announcement:last-child {
+    border-bottom: none;
+}
+
+.announcement h4 {
+    margin-bottom: 8px;
+    color: var(--gray-800);
+}
+
+.announcement small {
+    color: var(--gray-500);
+}
+</style>
+{% endblock %}

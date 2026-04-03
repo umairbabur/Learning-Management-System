@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}{{ assignment.title }} - LearnHub{% endblock %}
+
+{% block content %}
+<div class="assignment-detail">
+    <div class="assignment-header">
+        <h1>{{ assignment.title }}</h1>
+        <p class="class-name">{{ assignment.class.name }}</p>
+    </div>
+    
+    <div class="card">
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-label">Due Date</span>
+                <span class="info-value">{{ assignment.due_date.strftime('%b %d, %Y %I:%M %p') if assignment.due_date else 'No due date' }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Points</span>
+                <span class="info-value">{{ assignment.points_possible }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Category</span>
+                <span class="info-value">{{ assignment.category }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Status</span>
+                <span class="info-value badge badge-{% if assignment.status == 'published' %}success{% else %}warning{% endif %}">{{ assignment.status }}</span>
+            </div>
+        </div>
+    </div>
+    
+    {% if assignment.description %}
+    <div class="card">
+        <h3>Description</h3>
+        <p>{{ assignment.description }}</p>
+    </div>
+    {% endif %}
+    
+    {% if assignment.instructions %}
+    <div class="card">
+        <h3>Instructions</h3>
+        <p>{{ assignment.instructions }}</p>
+    </div>
+    {% endif %}
+    
+    {% if submission %}
+    <div class="card">
+        <h3>Your Submission</h3>
+        <p>{{ submission.content }}</p>
+        <p class="submitted-at">Submitted: {{ submission.submitted_at.strftime('%b %d, %Y %I:%M %p') }}</p>
+        {% if submission.grade %}
+        <div class="grade-info">
+            <strong>Grade: {{ submission.grade.score }} / {{ submission.grade.total_score }}</strong>
+            {% if submission.grade.feedback %}
+            <p>Feedback: {{ submission.grade.feedback }}</p>
+            {% endif %}
+        </div>
+        {% else %}
+        <p class="pending">Grade pending.</p>
+        {% endif %}
+    </div>
+    {% else %}
+    <div class="card">
+        <h3>Submit Your Work</h3>
+        <a href="{{ url_for('assignments.submit', assignment_id=assignment.id) }}" class="btn btn-primary">Submit Assignment</a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.assignment-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-radius: var(--radius-lg);
+    margin-bottom: 30px;
+}
+
+.class-name {
+    opacity: 0.9;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    font-size: 13px;
+    color: var(--gray-500);
+    margin-bottom: 4px;
+}
+
+.info-value {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.submitted-at {
+    color: var(--gray-500);
+    font-size: 14px;
+}
+
+.grade-info {
+    margin-top: 16px;
+    padding: 16px;
+    background: var(--gray-50);
+    border-radius: var(--radius);
+}
+
+.pending {
+    color: var(--warning);
+}
+</style>
+{% endblock %}

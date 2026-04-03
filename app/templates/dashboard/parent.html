@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Parent Dashboard - LearnHub{% endblock %}
+
+{% block content %}
+<div class="welcome-banner">
+    <h1>Welcome, {{ current_user.first_name }}! 👨‍👩‍👧</h1>
+    <p>Monitor your children's progress</p>
+</div>
+
+{% if child_data %}
+{% for child in child_data %}
+<div class="child-section">
+    <div class="child-header">
+        <h2>👦 {{ child.student.user.full_name }}</h2>
+        <span class="grade-badge">Grade: {{ child.letter_grade }} ({{ child.average_grade }}%)</span>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Classes</div>
+            <div class="stat-value">{{ child.classes|length }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Upcoming</div>
+            <div class="stat-value">{{ child.upcoming_assignments|length }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Overdue</div>
+            <div class="stat-value">{{ child.overdue_assignments|length }}</div>
+        </div>
+    </div>
+    
+    {% if child.upcoming_assignments %}
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Upcoming Assignments</h3>
+        </div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Assignment</th>
+                    <th>Class</th>
+                    <th>Due Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for assignment in child.upcoming_assignments[:5] %}
+                <tr>
+                    <td>{{ assignment.title }}</td>
+                    <td>{{ assignment.class_.name }}</td>
+                    <td>{{ assignment.due_date.strftime('%b %d, %Y') if assignment.due_date else 'No due date' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</div>
+{% endfor %}
+{% else %}
+<div class="card">
+    <p>No children linked to your account. Contact your school administrator.</p>
+</div>
+{% endif %}
+
+<style>
+.child-section {
+    margin-bottom: 40px;
+}
+
+.child-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.child-header h2 {
+    font-size: 24px;
+    color: var(--gray-800);
+}
+
+.grade-badge {
+    background: var(--primary);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-weight: 600;
+}
+</style>
+{% endblock %}

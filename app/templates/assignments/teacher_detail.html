@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}{{ assignment.title }} - Grading - LearnHub{% endblock %}
+
+{% block content %}
+<div class="assignment-header">
+    <h1>{{ assignment.title }}</h1>
+    <p class="class-name">{{ assignment.class.name }}</p>
+</div>
+
+<div class="card">
+    <div class="info-grid">
+        <div class="info-item">
+            <span class="info-label">Due Date</span>
+            <span class="info-value">{{ assignment.due_date.strftime('%b %d, %Y %I:%M %p') if assignment.due_date else 'No due date' }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Points</span>
+            <span class="info-value">{{ assignment.points_possible }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Total Submissions</span>
+            <span class="info-value">{{ submissions|length }}</span>
+        </div>
+    </div>
+</div>
+
+{% if assignment.description %}
+<div class="card">
+    <h3>Description</h3>
+    <p>{{ assignment.description }}</p>
+</div>
+{% endif %}
+
+<div class="card">
+    <h3>Submissions</h3>
+    {% if submissions %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Submitted</th>
+                <th>Status</th>
+                <th>Grade</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sub in submissions %}
+            <tr>
+                <td>{{ sub.student.user.full_name }}</td>
+                <td>{{ sub.submitted_at.strftime('%b %d, %I:%M %p') }}</td>
+                <td>
+                    {% if sub.grade_obj %}
+                        <span class="badge badge-success">Graded</span>
+                    {% else %}
+                        <span class="badge badge-warning">Pending</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if sub.grade_obj %}
+                        {{ sub.grade_obj.score }} / {{ sub.grade_obj.total_score }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ url_for('grades.grade_submission', submission_id=sub.id) }}" class="btn btn-primary btn-sm">
+                        {% if sub.grade_obj %}Review{% else %}Grade{% endif %}
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No submissions yet.</p>
+    {% endif %}
+</div>
+
+<style>
+.assignment-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-radius: var(--radius-lg);
+    margin-bottom: 30px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    font-size: 13px;
+    color: var(--gray-500);
+    margin-bottom: 4px;
+}
+
+.info-value {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+</style>
+{% endblock %}

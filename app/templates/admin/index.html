@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - LearnHub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Admin Dashboard</h1>
+    <p>{% if school %}{{ school.name }}{% else %}School Management{% endif %}</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Total Students</div>
+        <div class="stat-value">{{ stats.students }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Teachers</div>
+        <div class="stat-value">{{ stats.teachers }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Parents</div>
+        <div class="stat-value">{{ stats.parents }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Classes</div>
+        <div class="stat-value">{{ stats.classes }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Quick Actions</h2>
+    </div>
+    <div class="action-buttons">
+        <a href="{{ url_for('admin.users') }}" class="btn btn-primary">Manage Users</a>
+        <a href="{{ url_for('admin.classes') }}" class="btn btn-primary">Manage Classes</a>
+        <a href="{{ url_for('admin.enrollments') }}" class="btn btn-primary">Enrollments</a>
+        <a href="{{ url_for('admin.reports') }}" class="btn btn-secondary">Reports</a>
+    </div>
+</div>
+
+<style>
+.page-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-radius: var(--radius-lg);
+    margin-bottom: 30px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+</style>
+{% endblock %}

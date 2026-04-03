@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Gradebook - LearnHub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Gradebook</h1>
+    <p>View and manage student grades</p>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Select Class</h2>
+    </div>
+    <div class="class-filters">
+        {% for class in classes %}
+        <a href="?class_id={{ class.id }}" class="btn {% if selected_class and selected_class.id == class.id %}btn-primary{% else %}btn-secondary{% endif %}">
+            {{ class.name }}
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+{% if selected_class %}
+<div class="card">
+    <h3>{{ selected_class.name }} - Gradebook</h3>
+    {% if student_grades %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Assignment</th>
+                <th>Score</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student_id, grades_data in student_grades.items() %}
+            {% for assignment_id, grade_info in grades_data.items() %}
+            <tr>
+                <td>{{ grade_info.student_name }}</td>
+                <td>{{ grade_info.assignment_title }}</td>
+                <td>{{ grade_info.score }} / {{ grade_info.total }}</td>
+                <td>{{ grade_info.submitted_at }}</td>
+            </tr>
+            {% endfor %}
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No grades recorded yet.</p>
+    {% endif %}
+</div>
+{% else %}
+<div class="card">
+    <p>Select a class to view grades.</p>
+</div>
+{% endif %}
+
+<style>
+.page-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-radius: var(--radius-lg);
+    margin-bottom: 30px;
+}
+
+.class-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}My Grades - LearnHub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>My Grades</h1>
+    <p>Track your academic progress</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Overall Average</div>
+        <div class="stat-value">{{ overall_avg }}%</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Letter Grade</div>
+        <div class="stat-value">{{ overall_letter }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Grades by Subject</h2>
+    </div>
+    {% if subject_grades %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Average</th>
+                <th>Assignments</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for subject, data in subject_grades.items() %}
+            <tr>
+                <td>{{ subject }}</td>
+                <td>{{ data.average }}%</td>
+                <td>{{ data.count }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No grades available yet.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Recent Submissions</h2>
+    </div>
+    {% if recent_submissions %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Assignment</th>
+                <th>Submitted</th>
+                <th>Score</th>
+                <th>Feedback</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sub in recent_submissions %}
+            <tr>
+                <td>{{ sub.assignment.title }}</td>
+                <td>{{ sub.submitted_at.strftime('%b %d, %Y') }}</td>
+                <td>
+                    {% if sub.grade_obj %}
+                        {{ sub.grade_obj.score }} / {{ sub.grade_obj.total_score }}
+                    {% else %}
+                        Pending
+                    {% endif %}
+                </td>
+                <td>{{ sub.grade_obj.feedback if sub.grade_obj else '-' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No submissions yet.</p>
+    {% endif %}
+</div>
+
+<style>
+.page-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-radius: var(--radius-lg);
+    margin-bottom: 30px;
+}
+</style>
+{% endblock %}

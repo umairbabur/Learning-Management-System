@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Teacher Assignments - LearnHub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Assignments</h1>
+    <p>Manage your class assignments</p>
+</div>
+
+<div class="filters">
+    <a href="?filter=all" class="btn {% if filter_type == 'all' %}btn-primary{% else %}btn-secondary{% endif %}">All</a>
+    <a href="?filter=draft" class="btn {% if filter_type == 'draft' %}btn-primary{% else %}btn-secondary{% endif %}">Draft</a>
+    <a href="?filter=published" class="btn {% if filter_type == 'published' %}btn-primary{% else %}btn-secondary{% endif %}">Published</a>
+    <a href="?filter=archived" class="btn {% if filter_type == 'archived' %}btn-primary{% else %}btn-secondary{% endif %}">Archived</a>
+</div>
+
+{% if assignments %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Assignment</th>
+            <th>Class</th>
+            <th>Due Date</th>
+            <th>Points</th>
+            <th>Submissions</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for assignment in assignments %}
+        <tr>
+            <td>
+                <a href="{{ url_for('assignments.detail', assignment_id=assignment.id) }}">{{ assignment.title }}</a>
+            </td>
+            <td>{{ assignment.class.name }}</td>
+            <td>{{ assignment.due_date.strftime('%b %d, %Y %I:%M %p') if assignment.due_date else 'No due date' }}</td>
+            <td>{{ assignment.points_possible }}</td>
+            <td>{{ assignment.submission_count }} / {{ assignment.graded_count }} graded</td>
+            <td>
+                <span class="badge badge-{% if assignment.status == 'published' %}success{% elif assignment.status == 'draft' %}warning{% else %}info{% endif %}">
+                    {{ assignment.status }}
+                </span>
+            </td>
+            <td>
+                {% if assignment.status == 'draft' %}
+                <form method="POST" action="{{ url_for('assignments.publish', assignment_id=assignment.id) }}" style="display:inline;">
+                    <button type="submit" class="btn btn-primary btn-sm">Publish</button>
+                </form>
+                {% endif %}
+                <a href="{{ url_for('assignments.detail', assignment_id=assignment.id) }}" class="btn btn-secondary btn-sm">View</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="card">
+    <p>No assignments found. Create your first assignment!</p>
+</div>
+{% endif %}
+
+<style>
+.page-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-radius: var(--radius-lg);
+    margin-bottom: 30px;
+}
+
+.filters {
+    margin-bottom: 24px;
+    display: flex;
+    gap: 8px;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+</style>
+{% endblock %}

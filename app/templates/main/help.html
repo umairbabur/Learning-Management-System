@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block title %}Help - LearnHub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Help Center</h1>
+    <p class="lead">Find answers to common questions</p>
+</div>
+
+<div class="help-container">
+    <div class="help-categories">
+        <a href="#students" class="category-card">
+            <span class="category-icon">🎓</span>
+            <h3>Students</h3>
+            <p>How to use LearnHub as a student</p>
+        </a>
+        
+        <a href="#teachers" class="category-card">
+            <span class="category-icon">👩‍🏫</span>
+            <h3>Teachers</h3>
+            <p>Teaching tools and features</p>
+        </a>
+        
+        <a href="#parents" class="category-card">
+            <span class="category-icon">👨‍👩‍👧</span>
+            <h3>Parents</h3>
+            <p>Monitoring your child's progress</p>
+        </a>
+        
+        <a href="#technical" class="category-card">
+            <span class="category-icon">🔧</span>
+            <h3>Technical</h3>
+            <p>Troubleshooting and support</p>
+        </a>
+    </div>
+    
+    <div class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        
+        <div class="faq-item" id="students">
+            <h3>How do I submit an assignment?</h3>
+            <p>Navigate to the Assignments page, find your assignment, and click the "Submit" button. You can upload files and add a message before submitting.</p>
+        </div>
+        
+        <div class="faq-item" id="students">
+            <h3>How do I view my grades?</h3>
+            <p>Click on "Grades" in the navigation menu to see all your graded assignments, current average, and letter grade.</p>
+        </div>
+        
+        <div class="faq-item" id="teachers">
+            <h3>How do I create an assignment?</h3>
+            <p>Go to Assignments → Create New. Fill in the title, description, due date, points, and optionally attach files. Click "Save as Draft" or "Publish" when ready.</p>
+        </div>
+        
+        <div class="faq-item" id="teachers">
+            <h3>How do I grade submissions?</h3>
+            <p>Go to Assignments → Grading. Click on a submission to view it, add feedback, and assign a grade. You can grade multiple submissions at once.</p>
+        </div>
+        
+        <div class="faq-item" id="parents">
+            <h3>How do I create a parent account?</h3>
+            <p>Contact your child's school administrator to link your account to your child's profile. You'll receive login credentials via email.</p>
+        </div>
+        
+        <div class="faq-item" id="technical">
+            <h3>What browsers are supported?</h3>
+            <p>LearnHub supports Chrome, Firefox, Safari, and Edge. We recommend using the latest version for the best experience.</p>
+        </div>
+        
+        <div class="faq-item" id="technical">
+            <h3>How do I reset my password?</h3>
+            <p>Click "Forgot Password" on the login page, enter your email, and follow the instructions sent to your inbox.</p>
+        </div>
+    </div>
+    
+    <div class="support-card">
+        <h2>Still Need Help?</h2>
+        <p>Can't find what you're looking for? Contact our support team.</p>
+        <a href="{{ url_for('main.contact') }}" class="btn btn-primary">Contact Support</a>
+    </div>
+</div>
+
+<style>
+.page-header {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-radius: var(--radius-lg);
+    margin-bottom: 50px;
+}
+
+.page-header h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.lead {
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+.help-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.help-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+.category-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.category-icon {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.category-card h3 {
+    font-size: 18px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.category-card p {
+    color: var(--gray-500);
+    font-size: 14px;
+}
+
+.faq-section {
+    margin-bottom: 50px;
+}
+
+.faq-section h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.faq-item {
+    background: var(--white);
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+}
+
+.faq-item h3 {
+    font-size: 18px;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.faq-item p {
+    color: var(--gray-600);
+    line-height: 1.7;
+}
+
+.support-card {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.support-card h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.support-card p {
+    opacity: 0.9;
+    margin-bottom: 20px;
+}
+
+.support-card .btn {
+    background: white;
+    color: var(--primary);
+}
+
+.support-card .btn:hover {
+    background: var(--gray-100);
+}
+</style>
+{% endblock %}

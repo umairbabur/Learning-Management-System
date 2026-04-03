@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}My Children - LearnHub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>My Children</h1>
+    <p>Monitor your children's progress</p>
+</div>
+
+{% if children %}
+<div class="children-grid">
+    {% for child in children %}
+    <div class="child-card">
+        <div class="child-header">
+            <div class="avatar-lg">{{ child.user.initials }}</div>
+            <h3>{{ child.user.full_name }}</h3>
+            <span class="badge badge-info">{{ child.grade_level_display }}</span>
+        </div>
+        <div class="child-stats">
+            <div class="stat">
+                <span class="stat-label">Classes</span>
+                <span class="stat-value">{{ child.enrollments|length }}</span>
+            </div>
+        </div>
+        <a href="{{ url_for('grades.view_child', student_id=child.id) }}" class="btn btn-primary" style="width: 100%;">View Grades</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <p>No children linked to your account. Contact your school administrator.</p>
+</div>
+{% endif %}
+
+<style>
+.page-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-radius: var(--radius-lg);
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.children-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.child-card {
+    background: var(--white);
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.child-header {
+    margin-bottom: 20px;
+}
+
+.avatar-lg {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 auto 12px;
+}
+
+.child-header h3 {
+    font-size: 18px;
+    color: var(--gray-800);
+    margin-bottom: 8px;
+}
+
+.child-stats {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    font-size: 12px;
+    color: var(--gray-500);
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gray-800);
+}
+</style>
+{% endblock %}

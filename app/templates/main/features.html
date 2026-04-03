@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}Features - LearnHub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Features</h1>
+    <p class="lead">Powerful tools for modern education</p>
+</div>
+
+<div class="features-section">
+    <div class="feature-row">
+        <div class="feature-content">
+            <h2>📚 Assignment Management</h2>
+            <p>Teachers can create, publish, and manage assignments with ease. Students can submit work, track deadlines, and receive feedback all in one place.</p>
+            <ul>
+                <li>Online submission</li>
+                <li>File attachments</li>
+                <li>Due date tracking</li>
+                <li>Late submission handling</li>
+            </ul>
+        </div>
+        <div class="feature-icon">📚</div>
+    </div>
+    
+    <div class="feature-row reverse">
+        <div class="feature-content">
+            <h2>📊 Gradebook</h2>
+            <p>Comprehensive grade management with detailed analytics. Track student progress, calculate averages, and generate reports instantly.</p>
+            <ul>
+                <li>Auto-calculated grades</li>
+                <li>Grade history</li>
+                <li>Progress analytics</li>
+                <li>Export capabilities</li>
+            </ul>
+        </div>
+        <div class="feature-icon">📊</div>
+    </div>
+    
+    <div class="feature-row">
+        <div class="feature-content">
+            <h2>💬 Communication</h2>
+            <p>Stay connected with messaging, announcements, and notifications. Never miss important updates from teachers or classmates.</p>
+            <ul>
+                <li>Direct messaging</li>
+                <li>Class announcements</li>
+                <li>Email notifications</li>
+                <li>Parent communication</li>
+            </ul>
+        </div>
+        <div class="feature-icon">💬</div>
+    </div>
+    
+    <div class="feature-row reverse">
+        <div class="feature-content">
+            <h2>🏆 Gamification</h2>
+            <p>Make learning fun with XP points, badges, and streaks. Motivate students to stay engaged and achieve their goals.</p>
+            <ul>
+                <li>Earn XP for activities</li>
+                <li>Unlock achievements</li>
+                <li>Daily streaks</li>
+                <li>Leaderboards</li>
+            </ul>
+        </div>
+        <div class="feature-icon">🏆</div>
+    </div>
+    
+    <div class="feature-row">
+        <div class="feature-content">
+            <h2>👨‍👩‍👧 Parent Portal</h2>
+            <p>Keep parents informed and involved. Monitor progress, view grades, and communicate with teachers easily.</p>
+            <ul>
+                <li>Real-time grade access</li>
+                <li>Assignment monitoring</li>
+                <li>Teacher communication</li>
+                <li>Progress reports</li>
+            </ul>
+        </div>
+        <div class="feature-icon">👨‍👩‍👧</div>
+    </div>
+</div>
+
+<style>
+.page-header {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-radius: var(--radius-lg);
+    margin-bottom: 40px;
+}
+
+.page-header h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.lead {
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+.features-section {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.feature-row {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 50px;
+    padding: 30px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+}
+
+.feature-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.feature-content {
+    flex: 1;
+}
+
+.feature-content h2 {
+    font-size: 24px;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.feature-content p {
+    color: var(--gray-600);
+    margin-bottom: 16px;
+    line-height: 1.7;
+}
+
+.feature-content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.feature-content li {
+    padding: 6px 0;
+    color: var(--gray-700);
+}
+
+.feature-content li::before {
+    content: "✓ ";
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+.feature-icon {
+    font-size: 64px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .feature-row, .feature-row.reverse {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .feature-icon {
+        font-size: 48px;
+    }
+}
+</style>
+{% endblock %}

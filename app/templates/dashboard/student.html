@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - LearnHub{% endblock %}
+
+{% block content %}
+<div class="welcome-banner">
+    <h1>Good morning, {{ current_user.first_name }}! ☀️</h1>
+    <p>Welcome to your LearnHub dashboard</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Your Classes</div>
+        <div class="stat-value">{{ classes|length }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Pending Tasks</div>
+        <div class="stat-value">{{ pending_submissions|length if pending_submissions else 0 }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">XP Points</div>
+        <div class="stat-value">{{ stats.xp_points }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Current Streak</div>
+        <div class="stat-value">🔥 {{ stats.current_streak }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Upcoming Assignments</h2>
+        <a href="{{ url_for('assignments.student_index') }}" class="btn btn-secondary">View All</a>
+    </div>
+    
+    {% if upcoming_assignments %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Assignment</th>
+                <th>Class</th>
+                <th>Due Date</th>
+                <th>Points</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for assignment in upcoming_assignments %}
+            <tr>
+                <td>
+                    <a href="{{ url_for('assignments.detail', assignment_id=assignment.id) }}">
+                        {{ assignment.title }}
+                    </a>
+                </td>
+                <td>{{ assignment.class_.name }}</td>
+                <td>{{ assignment.due_date.strftime('%b %d, %Y %I:%M %p') if assignment.due_date else 'No due date' }}</td>
+                <td>{{ assignment.points_possible }}</td>
+                <td>
+                    {% if assignment.user_submission %}
+                    <span class="badge badge-success">Submitted</span>
+                    {% else %}
+                    <span class="badge badge-warning">Pending</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No upcoming assignments. Great job!</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Recent Feedback</h2>
+    </div>
+    
+    <p>Your recent graded assignments will appear here.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}My Classes - LearnHub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>My Classes</h1>
+    <p>Manage your teaching classes</p>
+</div>
+
+{% if classes %}
+<div class="classes-grid">
+    {% for class in classes %}
+    <div class="class-card">
+        <div class="class-header">
+            <h3>{{ class.name }}</h3>
+            <span class="badge badge-info">{{ class.code }}</span>
+        </div>
+        <p class="class-section">{{ class.section }}</p>
+        <div class="class-stats">
+            <span>👥 {{ class.student_count }} students</span>
+        </div>
+        <div class="class-actions">
+            <a href="{{ url_for('classes.detail', class_id=class.id) }}" class="btn btn-primary">View</a>
+            <a href="{{ url_for('assignments.teacher_class', class_id=class.id) }}" class="btn btn-secondary">Assignments</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <p>You don't have any classes assigned yet.</p>
+</div>
+{% endif %}
+
+<style>
+.page-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-radius: var(--radius-lg);
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.classes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.class-card {
+    background: var(--white);
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+}
+
+.class-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.class-header h3 {
+    font-size: 18px;
+    color: var(--gray-800);
+}
+
+.class-section {
+    color: var(--gray-500);
+    margin-bottom: 16px;
+}
+
+.class-stats {
+    color: var(--gray-600);
+    margin-bottom: 16px;
+}
+
+.class-actions {
+    display: flex;
+    gap: 8px;
+}
+</style>
+{% endblock %}

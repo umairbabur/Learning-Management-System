@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Children's Grades - LearnHub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>My Children's Grades</h1>
+    <p>Monitor your children's academic progress</p>
+</div>
+
+{% if children %}
+{% for child_id, data in child_grades.items() %}
+<div class="child-section">
+    <div class="child-header">
+        <h2>{{ data.name }}</h2>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Overall Grade</div>
+            <div class="stat-value">{{ data.overall }}</div>
+        </div>
+    </div>
+    
+    {% if data.subjects %}
+    <div class="card">
+        <h3>Grades by Subject</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Average</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for subject, average in data.subjects.items() %}
+                <tr>
+                    <td>{{ subject }}</td>
+                    <td>{{ average }}%</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</div>
+{% endfor %}
+{% else %}
+<div class="card">
+    <p>No children linked to your account.</p>
+</div>
+{% endif %}
+
+<style>
+.page-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-radius: var(--radius-lg);
+    margin-bottom: 30px;
+}
+
+.child-section {
+    margin-bottom: 40px;
+}
+</style>
+{% endblock %}
